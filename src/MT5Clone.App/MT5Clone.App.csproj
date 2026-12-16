@@ -19,13 +19,13 @@
     <PackageReference Include="Avalonia.Diagnostics" Version="11.2.1" Condition="'$(TargetFramework)' == 'net8.0'" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\\MT5Clone.Core\\MT5Clone.Core.csproj" />
-    <ProjectReference Include="..\\MT5Clone.MarketData\\MT5Clone.MarketData.csproj" />
-    <ProjectReference Include="..\\MT5Clone.Trading\\MT5Clone.Trading.csproj" />
-    <ProjectReference Include="..\\MT5Clone.Indicators\\MT5Clone.Indicators.csproj" />
-    <ProjectReference Include="..\\MT5Clone.Charting\\MT5Clone.Charting.csproj" />
-    <ProjectReference Include="..\\MT5Clone.Strategy\\MT5Clone.Strategy.csproj" />
-    <ProjectReference Include="..\\MT5Clone.OpenAlgo\\MT5Clone.OpenAlgo.csproj" />
+    <ProjectReference Include="..\MT5Clone.Core\\MT5Clone.Core.csproj" />
+    <ProjectReference Include="..\MT5Clone.MarketData\\MT5Clone.MarketData.csproj" />
+    <ProjectReference Include="..\MT5Clone.Trading\\MT5Clone.Trading.csproj" />
+    <ProjectReference Include="..\MT5Clone.Indicators\\MT5Clone.Indicators.csproj" />
+    <ProjectReference Include="..\MT5Clone.Charting\\MT5Clone.Charting.csproj" />
+    <ProjectReference Include="..\MT5Clone.Strategy\\MT5Clone.Strategy.csproj" />
+    <ProjectReference Include="..\MT5Clone.OpenAlgo\\MT5Clone.OpenAlgo.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' != 'net8.0'">
     <Compile Remove="Program.cs" />
