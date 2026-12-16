@@ -14,6 +14,6 @@ namespace MT5Clone.Android;
                           ConfigChanges.UiMode |
                           ConfigChanges.ScreenLayout |
                           ConfigChanges.SmallestScreenSize)]
-public class MainActivity : AvaloniaMainActivity<App>
+public class MainActivity : AvaloniaMainActivity<global::MT5Clone.App.App>
 {
 }
