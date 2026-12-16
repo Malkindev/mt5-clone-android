@@ -3,6 +3,7 @@
     <TargetFramework>net8.0-android34.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <ApplicationId>com.mt5clone.terminal</ApplicationId>
+    <ApplicationTitle>MT5 Clone</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>

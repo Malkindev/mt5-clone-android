@@ -6,7 +6,7 @@ using MT5Clone.App;
 namespace MT5Clone.Android;
 
 [Activity(
-    Label = "MT5Clone",
+    Label = "MT5 Clone",
     Theme = "@style/MyTheme.NoActionBar",
     MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation |

@@ -1,12 +1,25 @@
 # MT5Clone - MetaTrader 5 Trading Terminal Clone
 
-Complete MT5 Trading Terminal Clone built with C# .NET 8.0 and Avalonia UI. Runs on **Windows, Linux, and macOS**.
+Complete MT5 Trading Terminal Clone built with C# .NET 8.0 and Avalonia UI. Runs on **Windows, Linux, macOS, and Android**.
 
 ## Prerequisites
 
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (download and install)
 
 ## How to Build & Run
+
+### Android (installable APK)
+
+Install the .NET 8 SDK, the Android workload, Android SDK Platform 34, and a Java 17 JDK. Configure `ANDROID_SDK_ROOT` and `JAVA_HOME` for your installation:
+
+```cmd
+dotnet workload install android
+dotnet publish src\MT5Clone.Android\MT5Clone.Android.csproj -c Release -f net8.0-android34.0 -p:AndroidPackageFormats=apk -p:AndroidSdkDirectory="%ANDROID_SDK_ROOT%" -p:JavaSdkDirectory="%JAVA_HOME%"
+mkdir build-output
+copy src\MT5Clone.Android\bin\Release\net8.0-android34.0\publish\com.mt5clone.terminal-Signed.apk build-output\app-release.apk
+```
+
+The installable signed APK is saved to `build-output\app-release.apk`. Android builds use the Avalonia single-view interface and retain the shared trading, charting, and market features.
 
 ### Windows (create EXE)
 
@@ -37,7 +50,7 @@ dotnet publish src/MT5Clone.App/MT5Clone.App.csproj -c Release -r osx-x64 --self
 ./publish/osx-x64/MT5Clone
 ```
 
-## Architecture (7 Projects)
+## Architecture (9 Projects)
 
 | Project | Description |
 |---------|-------------|
@@ -47,7 +60,9 @@ dotnet publish src/MT5Clone.App/MT5Clone.App.csproj -c Release -r osx-x64 --self
 | MT5Clone.Indicators | 15+ technical indicators (MA, RSI, MACD, BB, Stochastic, CCI, ADX, Ichimoku, SAR, etc.) |
 | MT5Clone.Charting | Candlestick/Bar/Line/Area renderers, 10 drawing tools, crosshair |
 | MT5Clone.Strategy | Backtesting engine with comprehensive statistics |
+| MT5Clone.OpenAlgo | OpenAlgo API client, market data, and trading integration |
 | MT5Clone.App | Full Avalonia UI application with dark theme |
+| MT5Clone.Android | Android launcher and Avalonia single-view host |
 
 ## UI Features
 
