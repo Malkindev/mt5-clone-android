@@ -47,6 +47,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MT5Clone-Android-APK
-          path: src/MT5Clone.Android/bin/Debug/net8.0-android/**/*.apk
+          path: src/MT5Clone.Android/bin/Debug/net8.0-android34.0/**/*.apk
           if-no-files-found: error
           retention-days: 30
