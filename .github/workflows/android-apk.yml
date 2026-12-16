@@ -1,0 +1,51 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "src/**"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build MT5Clone Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Build installable Android APK
+        run: dotnet publish src/MT5Clone.Android/MT5Clone.Android.csproj --configuration Debug --framework net8.0-android -p:AndroidPackageFormats=apk
+
+      - name: Verify APK was produced
+        shell: bash
+        run: |
+          find src/MT5Clone.Android/bin/Debug/net8.0-android -type f -name "*.apk" -print
+          test -n "$(find src/MT5Clone.Android/bin/Debug/net8.0-android -type f -name "*.apk" -print -quit)"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MT5Clone-Android-APK
+          path: src/MT5Clone.Android/bin/Debug/net8.0-android/**/*.apk
+          if-no-files-found: error
+          retention-days: 30
