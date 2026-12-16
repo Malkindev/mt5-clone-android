@@ -7,7 +7,7 @@ namespace MT5Clone.Android;
 
 [Activity(
     Label = "MT5Clone",
-    Theme = "@android:style/Theme.Material.NoActionBar",
+    Theme = "@style/MyTheme.NoActionBar",
     MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation |
                           ConfigChanges.ScreenSize |
