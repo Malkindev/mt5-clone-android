@@ -35,13 +35,13 @@ jobs:
         run: dotnet workload install android
 
       - name: Build installable Android APK
-        run: dotnet publish src/MT5Clone.Android/MT5Clone.Android.csproj --configuration Debug --framework net8.0-android -p:AndroidPackageFormats=apk
+        run: dotnet publish src/MT5Clone.Android/MT5Clone.Android.csproj --configuration Debug --framework net8.0-android34.0 -p:AndroidPackageFormats=apk
 
       - name: Verify APK was produced
         shell: bash
         run: |
-          find src/MT5Clone.Android/bin/Debug/net8.0-android -type f -name "*.apk" -print
-          test -n "$(find src/MT5Clone.Android/bin/Debug/net8.0-android -type f -name "*.apk" -print -quit)"
+          find src/MT5Clone.Android/bin/Debug/net8.0-android34.0 -type f -name "*.apk" -print
+          test -n "$(find src/MT5Clone.Android/bin/Debug/net8.0-android34.0 -type f -name "*.apk" -print -quit)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
