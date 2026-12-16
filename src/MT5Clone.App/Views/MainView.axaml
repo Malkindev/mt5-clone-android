@@ -1,0 +1,165 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MT5Clone.App.ViewModels"
+             xmlns:views="clr-namespace:MT5Clone.App.Views"
+             x:Class="MT5Clone.App.Views.MainView"
+             Background="#10171B">
+    <UserControl.DataContext>
+        <vm:MainViewModel />
+    </UserControl.DataContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Background="#10171B">
+        <Border Grid.Row="0" Background="#1B252B" Padding="18,14">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="MT5CLONE" Foreground="#E8F0F2" FontSize="18" FontWeight="Bold" />
+                    <TextBlock Text="Mobile trading terminal" Foreground="#19C6A2" FontSize="12" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Connect broker"
+                        Command="{Binding ShowConnectionDialogCommand}"
+                        Background="#19C6A2" Foreground="#10171B"
+                        FontWeight="Bold" Padding="14,10" />
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" TabStripPlacement="Bottom" Background="#10171B">
+            <TabItem Header="Chart">
+                <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="14,12">
+                    <StackPanel Grid.Row="0" Spacing="4" Margin="2,0,2,10">
+                        <TextBlock Text="{Binding Chart.SelectedSymbol}" Foreground="#E8F0F2" FontSize="22" FontWeight="Bold" />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="{Binding Chart.CurrentClose, StringFormat={}{0:F5}}" Foreground="#19C6A2" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Chart.SelectedTimeFrame}" Foreground="#E8F0F2" FontSize="14" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" Background="#1B252B" CornerRadius="8" Padding="6" MinHeight="240">
+                        <views:ChartView DataContext="{Binding Chart}" />
+                    </Border>
+
+                    <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,12,0,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="M1" Command="{Binding TimeFrameM1Command}" />
+                            <Button Content="M5" Command="{Binding TimeFrameM5Command}" />
+                            <Button Content="M15" Command="{Binding TimeFrameM15Command}" />
+                            <Button Content="H1" Command="{Binding TimeFrameH1Command}" Background="#19C6A2" Foreground="#10171B" />
+                            <Button Content="H4" Command="{Binding TimeFrameH4Command}" />
+                            <Button Content="D1" Command="{Binding TimeFrameD1Command}" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="3" Background="#1B252B" CornerRadius="8" Padding="14,10">
+                        <Grid ColumnDefinitions="*,*">
+                            <StackPanel>
+                                <TextBlock Text="BALANCE" Foreground="#E8F0F2" FontSize="11" />
+                                <TextBlock Text="{Binding Terminal.Balance, StringFormat={}{0:N2}}" Foreground="#E8F0F2" FontSize="17" FontWeight="Bold" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="EQUITY" Foreground="#E8F0F2" FontSize="11" />
+                                <TextBlock Text="{Binding Terminal.Equity, StringFormat={}{0:N2}}" Foreground="#19C6A2" FontSize="17" FontWeight="Bold" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Markets">
+                <Grid RowDefinitions="Auto,*" Margin="14,12">
+                    <StackPanel Margin="2,0,2,12" Spacing="4">
+                        <TextBlock Text="Markets" Foreground="#E8F0F2" FontSize="22" FontWeight="Bold" />
+                        <TextBlock Text="Prices are simulated until you connect a broker." Foreground="#E8F0F2" FontSize="12" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ListBox Grid.Row="1" x:Name="QuotesListBox"
+                             ItemsSource="{Binding MarketWatch.FilteredSymbols}"
+                             SelectedItem="{Binding MarketWatch.SelectedSymbol, Mode=TwoWay}"
+                             SelectionChanged="QuotesListBox_SelectionChanged"
+                             Background="#10171B" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1B252B" CornerRadius="8" Padding="14,12" Margin="0,0,0,8">
+                                    <Grid ColumnDefinitions="*,*,*">
+                                        <TextBlock Text="{Binding Name}" Foreground="#E8F0F2" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <TextBlock Text="BID" Foreground="#E8F0F2" FontSize="10" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding BidFormatted}" Foreground="#E8F0F2" FontSize="13" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" HorizontalAlignment="Right" Margin="12,0,0,0">
+                                            <TextBlock Text="ASK" Foreground="#E8F0F2" FontSize="10" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding AskFormatted}" Foreground="#19C6A2" FontSize="13" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Positions">
+                <Grid RowDefinitions="Auto,*" Margin="14,12">
+                    <StackPanel Margin="2,0,2,12" Spacing="4">
+                        <TextBlock Text="Positions" Foreground="#E8F0F2" FontSize="22" FontWeight="Bold" />
+                        <TextBlock Foreground="#E8F0F2" FontSize="13"><Run Text="Balance  " /><Run Text="{Binding Terminal.Balance, StringFormat={}{0:N2}}" /></TextBlock>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1">
+                        <ItemsControl ItemsSource="{Binding Terminal.OpenPositions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#1B252B" CornerRadius="8" Padding="14" Margin="0,0,0,8">
+                                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                            <TextBlock Text="{Binding Symbol}" Foreground="#E8F0F2" FontSize="16" FontWeight="Bold" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Type}" Foreground="#19C6A2" FontSize="13" />
+                                            <TextBlock Grid.Row="1" Text="{Binding Volume, StringFormat={}{0:F2}} lots" Foreground="#E8F0F2" FontSize="12" />
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Profit, StringFormat={}{0:N2}}" Foreground="#E8F0F2" FontSize="14" FontWeight="Bold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Account">
+                <StackPanel Margin="18,24" Spacing="14">
+                    <TextBlock Text="Account" Foreground="#E8F0F2" FontSize="22" FontWeight="Bold" />
+                    <Border Background="#1B252B" CornerRadius="8" Padding="16">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="{Binding ConnectionStatus}" Foreground="#19C6A2" FontSize="15" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding StatusText}" Foreground="#E8F0F2" FontSize="13" TextWrapping="Wrap" />
+                            <TextBlock Foreground="#E8F0F2" FontSize="14"><Run Text="Balance  " /><Run Text="{Binding Terminal.Balance, StringFormat={}{0:N2}}" /></TextBlock>
+                            <TextBlock Foreground="#E8F0F2" FontSize="14"><Run Text="Equity  " /><Run Text="{Binding Terminal.Equity, StringFormat={}{0:N2}}" /></TextBlock>
+                            <TextBlock Foreground="#E8F0F2" FontSize="14"><Run Text="Free margin  " /><Run Text="{Binding Terminal.FreeMargin, StringFormat={}{0:N2}}" /></TextBlock>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Connect to OpenAlgo" Command="{Binding ShowConnectionDialogCommand}"
+                            Background="#19C6A2" Foreground="#10171B" FontWeight="Bold" Padding="16,12" />
+                    <Button Content="Disconnect" Command="{Binding DisconnectOpenAlgoCommand}" Padding="16,12" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="#1B252B" Padding="14,8">
+            <TextBlock Text="{Binding StatusText}" Foreground="#E8F0F2" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </Border>
+
+        <Border Grid.RowSpan="3" IsVisible="{Binding ShowConnectionDialog}" Background="#B3000000"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="20">
+            <Border Background="#1B252B" CornerRadius="12" Padding="20"
+                    VerticalAlignment="Center" MaxWidth="440">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Connect broker" Foreground="#19C6A2" FontSize="20" FontWeight="Bold" />
+                    <TextBlock Text="Use your broker bridge HTTPS address. Never send an API key over public HTTP." Foreground="#E8F0F2" FontSize="13" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding OpenAlgoHost}" Watermark="https://your-openalgo-server" />
+                    <TextBox Text="{Binding OpenAlgoApiKey}" Watermark="OpenAlgo API key" PasswordChar="*" />
+                    <TextBox Text="{Binding OpenAlgoStrategy}" Watermark="Strategy name" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <Button Content="Cancel" Command="{Binding HideConnectionDialogCommand}" Padding="16,10" />
+                        <Button Content="Connect" Command="{Binding ConnectOpenAlgoCommand}"
+                                Background="#19C6A2" Foreground="#10171B" FontWeight="Bold" Padding="16,10" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>
